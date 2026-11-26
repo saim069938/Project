@@ -4,6 +4,7 @@
 #include<fstream>
 #include<sstream>
 #include<iomanip>
+#include<limits>
 using namespace std;
 struct filerecord
 {
@@ -19,8 +20,14 @@ int main()
     do
     {
         cout<<"1.Add file\n"<<"2.Create baseline\n"<<"3.Check integrity\n"<<"4.Export report\n"<<"5.Exit\n";
-        cin>>choice;
+        if (!(cin >> choice)) 
+        {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        choice = 0;
+        }
         switch(choice)
+
     {
         case 1:
          cout<<"Add selected file";
